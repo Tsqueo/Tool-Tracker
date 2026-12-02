@@ -1,20 +1,19 @@
 {
-  "version": "5.4.1",
-  "base": "Installed V5.4.0",
+  "version": "5.4.2",
+  "base": "Uploaded V5.4.1 repository",
   "firebaseRulesChanged": false,
   "setupRequired": false,
-  "changes": [
-    "Mascot caption blended over original artwork",
-    "Matching full-width company and personal category rows",
-    "Compact inventory controls and nonduplicated category label",
-    "Migration notice on dashboard only",
-    "Responsive map height and resize handling"
-  ],
-  "validation": "Logic regression checks and static structure checks passed. Live mobile rendering and crew permissions are not verified.",
+  "status": "release candidate; live acceptance pending",
   "files": {
-    "app.js": "441a8c20858abbd4500686ae94e98abea9c36a72a87e0aedd4298c26e59f5f2a",
-    "index.html": "9006e0d6ad352564c6a2603b08bec951c087a95be6e172ee5ddf0bcdd0c40f81",
-    "interface-v53.css": "637d643086574b577a4782b9ccadc0f69dadb18f2807f14418c894fb00d90d3a",
-    "service-worker.js": "bc1ae560c7dcd113fbfcf634b3e2c0dbe6833a72050ab86b436a9ccc5a431096"
+    "app.js": "d8da61da76c5916eea11b74a6a702772fd3471ce566b8687deaacf2608d81cb6",
+    "christmas-art/beebo-v542.webp": "ff8acd740c692ada8c9e0516332fabf20bf583774b4fee3e0d15abb19282ccf8",
+    "christmas-worlds.js": "3abafda3098952d987552ecbf70939a4e5139b038c06aa88b6179fe118bf8869",
+    "games-stabilization.js": "7d46cab9d7bde86d45634be7fb42b4b8165ed1f354e0edee390ec46c0b8512d0",
+    "index.html": "be6753a92e49481d487e1aabb95eeedff064e6921627051e5d41fa1c2859595b",
+    "interface-v53.css": "013b635486cf8fae97cffff6048016b23d064c42a7fed45714557e307790427d",
+    "interface-v53.js": "fe11003cf86c8433459218b97549702d1c8b2f1c7760e5e620a2489ffa7f7f94",
+    "inventory-stabilization.js": "cd35d867d01119233b135108c1a72a3bac25d273f6b9a934df706fcb06e97aaa",
+    "service-worker.js": "7c24eb9f4f58909e99879d6a1d051720495de3c0d7f014895770b3c5d77b971e",
+    "winter/index.html": "0d2885012e6c4e6267d389f4c760933357a53c4793f891755e668f18ee16bc45"
   }
 }
