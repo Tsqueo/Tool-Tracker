@@ -1,19 +1,14 @@
 {
-  "version": "5.4.2",
-  "base": "Uploaded V5.4.1 repository",
+  "version": "5.4.3",
+  "base": "V5.4.2 RC over full repository",
+  "status": "release candidate; browser and live acceptance pending",
   "firebaseRulesChanged": false,
-  "setupRequired": false,
-  "status": "release candidate; live acceptance pending",
   "files": {
-    "app.js": "d8da61da76c5916eea11b74a6a702772fd3471ce566b8687deaacf2608d81cb6",
-    "christmas-art/beebo-v542.webp": "ff8acd740c692ada8c9e0516332fabf20bf583774b4fee3e0d15abb19282ccf8",
-    "christmas-worlds.js": "3abafda3098952d987552ecbf70939a4e5139b038c06aa88b6179fe118bf8869",
-    "games-stabilization.js": "7d46cab9d7bde86d45634be7fb42b4b8165ed1f354e0edee390ec46c0b8512d0",
-    "index.html": "be6753a92e49481d487e1aabb95eeedff064e6921627051e5d41fa1c2859595b",
-    "interface-v53.css": "013b635486cf8fae97cffff6048016b23d064c42a7fed45714557e307790427d",
-    "interface-v53.js": "fe11003cf86c8433459218b97549702d1c8b2f1c7760e5e620a2489ffa7f7f94",
-    "inventory-stabilization.js": "cd35d867d01119233b135108c1a72a3bac25d273f6b9a934df706fcb06e97aaa",
-    "service-worker.js": "7c24eb9f4f58909e99879d6a1d051720495de3c0d7f014895770b3c5d77b971e",
-    "winter/index.html": "0d2885012e6c4e6267d389f4c760933357a53c4793f891755e668f18ee16bc45"
+    "app.js": "8271f0de2d76f57269e2de05c1cf4876327ece6c25449e553b4a05793030cf55",
+    "christmas-art/asher-v543.webp": "1668e3c9151e915f3925bfb0495f27f8422a942922fff544d84320c70b3c2761",
+    "christmas-worlds.js": "01071140a82804834f795cb8ca9110e077987af25dab8ecddc3f32e756317c2c",
+    "index.html": "e4e6c24adeaf25584f9ce522d981c5c332934e968002d0852d9de46cc8855f6b",
+    "interface-v53.css": "26a11408b5fdec1f04f5c252d8acc6fe3b5bdcb01faecc0ca53b5965b77ae5cd",
+    "service-worker.js": "e6e32089ef46658c0e8a5ee3db6753d00c3fa153475af342e82390098fd3b58d"
   }
 }

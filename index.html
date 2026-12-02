@@ -7,20 +7,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tool Tracker" />
-  <title>Tool Tracker V5.4.2 — Purpose Built.</title>
+  <title>Tool Tracker V5.4.3 — Purpose Built.</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="inventory-stabilization.css?v=5.2.0" />
   <link rel="stylesheet" href="styles.css?v=5.2.0" />
-<link rel="stylesheet" href="v5.css?v=5.2.0"><link rel="stylesheet" href="interface-v53.css?v=5.4.2"><script src="interface-v53.js?v=5.4.2" defer></script></head>
+<link rel="stylesheet" href="v5.css?v=5.2.0"><link rel="stylesheet" href="interface-v53.css?v=5.4.3"><script src="interface-v53.js?v=5.4.2" defer></script></head>
 <body><div id="startupSplash" class="startup-splash"><img src="tt-logo.png" alt=""><strong>Tool Tracker</strong><em>Purpose Built.</em></div>
   <section id="authScreen" class="auth-wrap">
     <div class="auth-card">
       <div class="brand auth-brand">
         <div class="brand-mark brand-mark-lg"><img src="tt-logo.png" alt="Tool Tracker logo" /></div>
-        <div><h1>Tool Tracker</h1><p class="muted">Construction inventory · V5.4.2 · Purpose Built.</p></div>
+        <div><h1>Tool Tracker</h1><p class="muted">Construction inventory · V5.4.3 · Purpose Built.</p></div>
       </div>
       <form id="loginForm" class="stack gap-md">
         <div class="field"><label for="email">Employee email</label><input id="email" type="email" autocomplete="username" required /></div>
@@ -66,7 +66,7 @@
       <section id="dashboardView" class="view active">
         <div class="dashboard-intro">
           <div>
-            <div class="eyebrow">TOOL TRACKER · V5.4.2</div>
+            <div class="eyebrow">TOOL TRACKER · V5.4.3</div>
             <h2 id="greeting">Good afternoon</h2>
             <p class="muted" id="dashboardSubline">Here’s where everything is today.</p>
           </div>
@@ -75,7 +75,7 @@
 
         <div class="mascot-hero" aria-label="Tool Tracker mascots on a steel beam">
           <img src="mascot-master.png" alt="Tool Tracker worker and cat sitting on a steel beam" />
-          <div class="dashboard-morale"><strong id="moraleJoke">Loading company inventory…</strong><button class="morale-link" id="moraleLink" type="button">Jobsite Morale Department</button></div>
+          <div class="tt-season-hero" aria-hidden="true"></div><div class="dashboard-morale"><strong id="moraleJoke">Loading company inventory…</strong><button class="morale-link" id="moraleLink" type="button">Jobsite Morale Department</button></div>
         </div>
 
         <div id="inventoryLoadStatus" class="card hidden" role="status"></div>
@@ -229,7 +229,7 @@
 
       <section id="requestsView" class="view"><div class="section-heading"><h2>Tool requests</h2><button class="btn primary" id="newRequestBtn">New request</button></div><input id="requestSearch" placeholder="Search existing requests and conversations" aria-label="Search requests"><div id="requestTabs" class="inventory-tabs"></div><div id="requestList"></div><div id="requestThread"></div></section><section id="myToolsView" class="view"><h2>My tools</h2><div class="browse-toolbar"><input id="myToolsSearch" type="search" placeholder="Search your tools" aria-label="Search my tools"><button id="myToolsSelect" class="btn">Select</button></div><div id="myToolsBulk"></div><div id="myToolsList"></div></section><section id="bossView" class="view"><button class="back-link" data-open-view="moraleView">‹ Morale Department</button><div id="bossGate" class="panel"><div class="panel-body"><span class="eyebrow">SITE OFFICE · AUTHORIZED PERSONNEL, APPARENTLY</span><h2>The boss’s door</h2><p id="bossGateQuestion"></p><form id="bossGateForm"><label>Your answer<input id="bossGateAnswer" required autocomplete="off"></label><button class="btn primary">Try the lock</button></form><p id="bossGateNotice" role="status"></p></div></div><iframe id="bossFrame" title="The Boss’s Puzzle" hidden></iframe></section><section id="moraleView" class="view">
         <div class="section-heading"><div><button class="back-link" data-open-view="dashboardView">‹ Dashboard</button><h2>Jobsite Morale Department</h2><p class="muted"><em>Productivity-neutral since 2026.</em></p></div></div>
-        <div class="morale-office worn-heroes"><img src="morale-worn-heroes.png" alt="Two exhausted Tool Tracker heroes"><div><span class="eyebrow">WORN-OUT HEROES</span><strong>Three weekly opportunities to disappoint management.</strong><small>Hero &amp; Jeeves remain available in the loosest possible sense.</small></div></div><div class="morale-grid">
+        <div class="tt-asher-host"><img src="christmas-art/asher-v543.webp" alt="Asher resting in the snow with a pinecone"><div><span class="eyebrow">DECEMBER HOST</span><h3>Asher · Chief Morale Officer</h3></div><div class="tt-season-controls"><button class="btn" id="ttSceneOpen">Explore Christmas scene</button><button class="btn" id="ttEffectsToggle" aria-pressed="true">Seasonal effects</button></div></div><div class="morale-office worn-heroes"><img src="morale-worn-heroes.png" alt="Two exhausted Tool Tracker heroes"><div><span class="eyebrow">WORN-OUT HEROES</span><strong>Three weekly opportunities to disappoint management.</strong><small>Hero &amp; Jeeves remain available in the loosest possible sense.</small></div></div><div class="morale-grid">
           <article class="panel morale-card"><div class="panel-body"><span class="eyebrow">DEPARTMENT BULLETIN <b id="bulletinNo"></b></span><h3 id="moraleBulletin"></h3><p class="muted">STATUS: NOTICE IGNORED AS EXPECTED. · FILED WITHOUT ACTION.</p></div></article>
           <article class="panel morale-card"><div class="panel-body"><span class="eyebrow">INCIDENT REPORT <b id="incidentNo"></b></span><h3 id="incidentTitle">Unauthorized Drill Relocation</h3><p id="incidentText">A cordless drill was discovered approximately four feet from assigned storage. Witnesses described the situation as “pretty normal.”</p><p class="muted">STATUS: <span class="morale-resolved">HEROICALLY RESOLVED.</span> · <span class="morale-denied">MANAGEMENT DENIES INVOLVEMENT.</span></p></div></article>
           <article class="panel morale-card"><div class="panel-body"><span class="eyebrow">USELESS KNOWLEDGE</span><h3 id="uselessFact">The hook on a tape measure is supposed to move.</h3><p id="uselessFactDetail" class="muted">Its small amount of play compensates for the hook thickness when measuring inside versus outside an edge.</p><button id="moreFactsBtn" class="btn">Unfortunately, tell me more.</button><div id="moreFacts" class="more-facts"></div></div></article>
@@ -352,10 +352,10 @@
   <script src="annual-puzzles.js?v=5.2.0"></script><script src="season-content.js?v=5.2.0"></script>
   <script src="door-content-v51.js?v=5.2.0"></script><script src="annual-content-v51.js?v=5.2.0"></script>
   <script src="games-stabilization.js?v=5.4.2"></script>
-  <script type="module" src="app.js?v=5.4.2"></script>
+  <script type="module" src="app.js?v=5.4.3"></script>
 <script defer src="halloween-worlds.js?v=5.2.0"></script>
 <dialog id="moraleAfterDark" class="morale-after-dark"><h2>Morale Department — After Dark</h2><p id="moraleAfterDarkLine"></p><div class="card-actions"><button id="moraleAfterDarkOpen" class="btn accent">Enter the department</button><button id="moraleAfterDarkClose" class="btn">Back to work</button></div></dialog>
-<script src="christmas-scenes.js?v=5.2.0"></script><script defer src="christmas-worlds.js?v=5.4.2"></script>
+<script src="christmas-scenes.js?v=5.2.0"></script><script defer src="christmas-worlds.js?v=5.4.3"></script>
 <script defer src="holiday-visitors.js?v=5.2.0"></script>
 </body>
 </html>
