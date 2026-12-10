@@ -4,9 +4,9 @@ let ambientBusyUntil=0,sceneClearAt=0,pendingScene=null,sceneRunning=false,enabl
 const allScenes=['peek','sled','snowman','pinecone','ornament','hats','fish','snowball','gift','nose','angel','icicle','clarice','donner','misfits','cocoa','dolly','nap','cookies'];
 function stopScene(){parent.postMessage({type:"tt-winter-door",visible:false},location.origin);if(typeof fightCleanup==='function')fightCleanup();layer.replaceChildren();sceneRunning=false;}
 function openMorale(){parent.postMessage({type:'tt-winter-morale'},location.origin)}
-function queue(){clearTimeout(autoTimer);if(enabled)autoTimer=setTimeout(playNext,12000+Math.random()*16000)}
+function queue(){clearTimeout(autoTimer);if(enabled)autoTimer=setTimeout(playNext,18000+Math.random()*22000)}
 function playNext(){if(!enabled||document.hidden)return;if(!bag.length){bag=allScenes.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[bag.length-1]===lastScene)bag.unshift(bag.pop())}stopScene();lastScene=bag.pop();sceneRunning=true;startWinterScene(lastScene);parent.postMessage({type:"tt-winter-door",visible:lastScene==="nap"},location.origin)}
-addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='tt-winter-config')return;const was=enabled;enabled=!!e.data.active&&!matchMedia('(prefers-reduced-motion: reduce)').matches;phone.dataset.theme=e.data.theme;if(!enabled){clearTimeout(autoTimer);stopScene()}else if(!was)autoTimer=setTimeout(playNext,5000)});
+addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='tt-winter-config')return;const was=enabled;enabled=!!e.data.active&&!matchMedia('(prefers-reduced-motion: reduce)').matches;phone.dataset.theme=e.data.theme;if(!enabled){clearTimeout(autoTimer);stopScene()}else if(!was)autoTimer=setTimeout(playNext,8000)});
 addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(autoTimer);stopScene()}else queue()});
 parent.postMessage({type:'tt-winter-ready'},location.origin);
 // Articulated sprite pieces give the flying team a deliberately stepped gait.

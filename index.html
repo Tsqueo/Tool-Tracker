@@ -7,20 +7,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tool Tracker" />
-  <title>Tool Tracker V5.4.3 — Purpose Built.</title>
+  <title>Tool Tracker V5.4.4 — Purpose Built.</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="inventory-stabilization.css?v=5.2.0" />
   <link rel="stylesheet" href="styles.css?v=5.2.0" />
-<link rel="stylesheet" href="v5.css?v=5.2.0"><link rel="stylesheet" href="interface-v53.css?v=5.4.3"><script src="interface-v53.js?v=5.4.2" defer></script></head>
+<link rel="stylesheet" href="v5.css?v=5.2.0"><link rel="stylesheet" href="interface-v53.css?v=5.4.4"><script src="interface-v53.js?v=5.4.4" defer></script></head>
 <body><div id="startupSplash" class="startup-splash"><img src="tt-logo.png" alt=""><strong>Tool Tracker</strong><em>Purpose Built.</em></div>
   <section id="authScreen" class="auth-wrap">
     <div class="auth-card">
       <div class="brand auth-brand">
         <div class="brand-mark brand-mark-lg"><img src="tt-logo.png" alt="Tool Tracker logo" /></div>
-        <div><h1>Tool Tracker</h1><p class="muted">Construction inventory · V5.4.3 · Purpose Built.</p></div>
+        <div><h1>Tool Tracker</h1><p class="muted">Construction inventory · V5.4.4 · Purpose Built.</p></div>
       </div>
       <form id="loginForm" class="stack gap-md">
         <div class="field"><label for="email">Employee email</label><input id="email" type="email" autocomplete="username" required /></div>
@@ -66,7 +66,7 @@
       <section id="dashboardView" class="view active">
         <div class="dashboard-intro">
           <div>
-            <div class="eyebrow">TOOL TRACKER · V5.4.3</div>
+            <div class="eyebrow">TOOL TRACKER · V5.4.4</div>
             <h2 id="greeting">Good afternoon</h2>
             <p class="muted" id="dashboardSubline">Here’s where everything is today.</p>
           </div>
@@ -122,7 +122,7 @@
             <select id="powerFilter"><option value="">All power types</option><option value="Cordless">Cordless</option><option value="Corded">Corded</option><option value="Not set">Not set</option></select>
             <select id="statusFilter"><option value="">All statuses</option><option>Available</option><option>In Use</option><option>Repair</option><option>Missing</option><option>Retired</option></select>
             <select id="locationFilter"><option value="">All locations</option></select>
-            <button id="clearFiltersBtn" class="btn">Clear</button>
+            <button id="clearFiltersBtn" class="btn">Reset</button>
           </div>
         </div></div>
         <div id="toolsGrid" class="tools-grid"></div>
@@ -178,7 +178,7 @@
       <section id="personalView" class="view admin-only">
         <div class="section-heading"><div><button class="back-link" data-open-view="dashboardView">‹ Dashboard</button><h2>Personal</h2><p class="muted">Your private tool arsenal — separate from company counts, jobs and numbering.</p></div><div class="heading-actions"><button id="addPersonalToolBtn" class="btn accent">+ Add personal tool</button></div></div>
         <div class="personal-summary panel"><div class="panel-body"><strong id="personalCount">0 personal tools</strong><span class="muted small">Receipts, purchase price and warranty records stay with each tool. Crew cannot see this section.</span></div></div>
-        <input id="personalSearch" type="search" placeholder="Search all personal tools" aria-label="Search personal tools"><div id="personalToolsGrid" class="tools-grid"></div>
+        <div class="personal-filter-row"><input id="personalSearch" type="search" placeholder="Search personal tools" aria-label="Search personal tools"><select id="personalStatus" aria-label="Personal status filter"><option value="">Active</option><option>Retired</option></select><button id="personalReset" class="btn">Reset</button></div><div id="personalToolsGrid" class="tools-grid"></div>
       </section>
 
       <section id="accountView" class="view">
@@ -295,7 +295,7 @@
   <div id="toolDetailModal" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog dialog-wide"><div class="dialog-head"><h2 id="detailTitle">Tool</h2><button class="btn" data-close="toolDetailModal">Close</button></div><div id="toolDetailBody" class="dialog-body"></div></div></div>
 
   <!-- VERIFY -->
-  <div id="verifyModal" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog"><div class="dialog-head"><h2>Physical Verification</h2><button class="btn" data-close="verifyModal">Close</button></div><div class="dialog-body"><form id="verifyForm" class="form-grid"><input id="verifyToolId" type="hidden" /><div class="field full"><label class="check-row"><input id="verifySeen" type="checkbox" required /><span><strong>I physically see this tool now</strong><small>Verification means you have laid eyes on the actual tool.</small></span></label></div><div id="verifyLocationField" class="field full"><label for="verifyLocation">Confirm location</label><select id="verifyLocation"></select></div><div class="field"><label for="verifyCondition">Condition</label><select id="verifyCondition"><option>New</option><option>Good</option><option>Fair</option><option>Missing Parts</option><option>Needs Service</option><option>Damaged</option></select></div><div class="field"><label for="verifyStatus">Status</label><select id="verifyStatus"><option>Available</option><option>In Use</option><option>Repair</option><option>Missing</option><option>Retired</option><option>Owned</option></select></div><div class="field full"><label for="verifyPhoto">Current condition photo (required)</label><input id="verifyPhoto" type="file" accept="image/*" capture="environment" required /></div><div class="field full"><label for="verifyNote">Verification note</label><input id="verifyNote" maxlength="300" placeholder="Optional condition/location note" /></div><div id="verifySaveStatus" class="save-progress full" aria-live="polite"></div><div class="dialog-actions full"><button class="btn" type="button" data-close="verifyModal">Cancel</button><button id="verifySaveBtn" class="btn accent" type="submit">Verify now</button></div></form></div></div></div>
+  <div id="verifyModal" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog"><div class="dialog-head"><h2>Physical Verification</h2><button class="btn" data-close="verifyModal">Close</button></div><div class="dialog-body"><form id="verifyForm" class="form-grid"><input id="verifyToolId" type="hidden" /><div class="field full"><label class="check-row"><input id="verifySeen" type="checkbox" required /><span><strong>I physically see this tool now</strong><small>Verification means you have laid eyes on the actual tool.</small></span></label></div><div id="verifyLocationField" class="field full"><label for="verifyLocation">Confirm location</label><select id="verifyLocation"></select></div><div class="field"><label for="verifyCondition">Condition</label><select id="verifyCondition"><option>New</option><option>Good</option><option>Fair</option><option>Missing Parts</option><option>Needs Service</option><option>Damaged</option></select></div><div class="field"><label for="verifyStatus">Status</label><select id="verifyStatus"><option>Available</option><option>In Use</option><option>Repair</option><option>Missing</option><option>Owned</option></select></div><div class="field full"><label for="verifyPhoto">Current condition photo (required)</label><input id="verifyPhoto" type="file" accept="image/*" capture="environment" required /></div><div class="field full"><label for="verifyNote">Verification note</label><input id="verifyNote" maxlength="300" placeholder="Optional condition/location note" /></div><div id="verifySaveStatus" class="save-progress full" aria-live="polite"></div><div class="dialog-actions full"><button class="btn" type="button" data-close="verifyModal">Cancel</button><button id="verifySaveBtn" class="btn accent" type="submit">Verify now</button></div></form></div></div></div>
 
   <!-- QUICK EDIT -->
   <div id="quickEditModal" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog"><div class="dialog-head"><h2 id="quickEditTitle">Quick edit</h2><button class="btn" data-close="quickEditModal">Close</button></div><div class="dialog-body"><form id="quickEditForm" class="stack gap-md"><input id="quickEditToolId" type="hidden" /><input id="quickEditField" type="hidden" /><div id="quickEditControl" class="field"></div><div class="dialog-actions"><button class="btn" type="button" data-close="quickEditModal">Cancel</button><button class="btn accent" type="submit">Save change</button></div></form></div></div></div>
@@ -352,10 +352,10 @@
   <script src="annual-puzzles.js?v=5.2.0"></script><script src="season-content.js?v=5.2.0"></script>
   <script src="door-content-v51.js?v=5.2.0"></script><script src="annual-content-v51.js?v=5.2.0"></script>
   <script src="games-stabilization.js?v=5.4.2"></script>
-  <script type="module" src="app.js?v=5.4.3"></script>
+  <script type="module" src="app.js?v=5.4.4"></script>
 <script defer src="halloween-worlds.js?v=5.2.0"></script>
 <dialog id="moraleAfterDark" class="morale-after-dark"><h2>Morale Department — After Dark</h2><p id="moraleAfterDarkLine"></p><div class="card-actions"><button id="moraleAfterDarkOpen" class="btn accent">Enter the department</button><button id="moraleAfterDarkClose" class="btn">Back to work</button></div></dialog>
-<script src="christmas-scenes.js?v=5.2.0"></script><script defer src="christmas-worlds.js?v=5.4.3"></script>
+<script src="christmas-scenes.js?v=5.2.0"></script><script defer src="christmas-worlds.js?v=5.4.4"></script>
 <script defer src="holiday-visitors.js?v=5.2.0"></script>
 </body>
 </html>

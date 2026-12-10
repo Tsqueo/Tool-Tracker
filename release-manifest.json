@@ -1,14 +1,23 @@
 {
-  "version": "5.4.3",
-  "base": "V5.4.2 RC over full repository",
-  "status": "release candidate; browser and live acceptance pending",
-  "firebaseRulesChanged": false,
+  "version": "5.4.4",
+  "base": "5.4.3",
+  "status": "installation package; live acceptance pending",
+  "firebaseRulesChanged": true,
   "files": {
-    "app.js": "8271f0de2d76f57269e2de05c1cf4876327ece6c25449e553b4a05793030cf55",
-    "christmas-art/asher-v543.webp": "1668e3c9151e915f3925bfb0495f27f8422a942922fff544d84320c70b3c2761",
-    "christmas-worlds.js": "01071140a82804834f795cb8ca9110e077987af25dab8ecddc3f32e756317c2c",
-    "index.html": "e4e6c24adeaf25584f9ce522d981c5c332934e968002d0852d9de46cc8855f6b",
-    "interface-v53.css": "26a11408b5fdec1f04f5c252d8acc6fe3b5bdcb01faecc0ca53b5965b77ae5cd",
-    "service-worker.js": "e6e32089ef46658c0e8a5ee3db6753d00c3fa153475af342e82390098fd3b58d"
+    "app.js": "b4a60649ad16dd69a14c2cfa31cad54a2be408172ed39a2b5c4bb0172d0639cb",
+    "index.html": "b5eeed9006a6a4091aa36e3caefda77a18fb8b98249b7e0025479a839d87423d",
+    "interface-v53.css": "25d3ad4991a3e277feadc7ff922e343baefd03ac7180eb00bf0d2c5a16c76de4",
+    "interface-v53.js": "dd24e0e1a5dbdb498d366102f596772af055063682fe1f782398472caaef1fc7",
+    "christmas-worlds.js": "a1dae2910ab11f311450105cd3ca4e59be2593ee45be7f37a7ec8461ac052c3a",
+    "operations-stabilization.js": "0e3200a68d8a96156539273a2c120de66c7f88a2c1eaabeb94ba530554972346",
+    "inventory-stabilization.js": "cde5c3018cc7d24ef8a2d9577dcdfbcb0a9b378d3caf157bb2ce6712bc6c3dd3",
+    "v5-features.js": "4e94dc73c8b4c7446d85fc09ce5afd869ae28978dfc193a18dacffcd11200bd6",
+    "service-worker.js": "15e8bf291514bcb4f7734554f29f8fb91fff618e6c839414595d11d653b7759c",
+    "winter/host.js": "de5715bf54fe973fc8df661f880c1b942d148884de64e62ce7ada7fe93a4b78a",
+    "winter/index.html": "3a7d0fdd6abc1b8ef4848bee0b5a04a06de626c244033c51e2449e661fb51adf",
+    "firestore.rules": "7caf35f3ac8d27cc436314c40c6968e601150fbbf11b7c43bfa17b06ad8bb541",
+    "christmas-art/hero-cocoa.webp": "46cde767f38c351bd0f55c282916cfd0e3897c2552688bfcfbe722130dbbcef5",
+    "christmas-art/hero-cookies.webp": "6aa9492b233886b489cd3f5f60b291fd246cf689ca3861bcf0ed7732ac29517b",
+    "christmas-art/hero-sled.webp": "25ae9a3523d8891c5dd912f05b2d4811f70d14b5729206e07ac5ec2d860bee7b"
   }
 }
